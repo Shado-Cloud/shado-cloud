@@ -17,6 +17,8 @@ import { FeatureFlagNamespace } from "../../models/admin/featureFlag";
 import { DirectoriesService } from "../../directories/directories.service";
 import { basename, dirname } from "path";
 import { AppLogger } from "src/logging";
+import { ConfigService } from "@nestjs/config";
+import { EnvVariables } from "src/config/config.validator";
 
 puppeteer.use(StealthPlugin());
 
@@ -32,6 +34,7 @@ export class ServiceFunctionsController {
         @Inject() private readonly featureFlag: FeatureFlagService,
         @Inject() private readonly directoriesService: DirectoriesService,
         @Inject() private readonly logger: AppLogger,
+        @Inject() private readonly config: ConfigService<EnvVariables>,
     ) { }
 
     @Get("all")
@@ -267,6 +270,12 @@ export class ServiceFunctionsController {
                     }
                 }
             },
+            frontendUrl: () => this.config.get("this-service.frontend_url", {infer: true}),
+            cloudUrl: () => {
+                return this.config.get("this-service.frontend_url", {infer: true}).includes("localhost") ? 
+                    `http://localhost:${this.config.get("this-service.port.http", {infer: true})}` :
+                    `https://cloudapi.shadijiha.com`;
+            }
         }
 
         try {
