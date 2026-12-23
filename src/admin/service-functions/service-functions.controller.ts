@@ -272,9 +272,9 @@ export class ServiceFunctionsController {
             },
             frontendUrl: () => this.config.get("this-service.frontend_url", {infer: true}),
             cloudUrl: () => {
-                return this.config.get("this-service.frontend_url", {infer: true}).includes("localhost") ? 
-                    `http://localhost:${this.config.get("this-service.port.http", {infer: true})}` :
-                    `https://cloudapi.shadijiha.com`;
+                return this.config.get("this-service.frontend_url", {infer: true}).includes("shadijiha") ? 
+                    `https://cloudapi.shadijiha.com` :
+                    `http://localhost:${this.config.get("this-service.port.http", {infer: true})}`;
             }
         }
 
